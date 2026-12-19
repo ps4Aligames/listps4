@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes">
+  <title>ALI GAMES - SALES &amp; SERVICE PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+    body{background:#0310F2;color:#fff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden;position:relative}
+    .header{position:relative;background:#0310F2;overflow:hidden;min-height:360px;z-index:10}
+    .bg-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center 35%,rgba(3,16,242,.02) 10%,rgba(3,16,242,.1) 40%,rgba(3,16,242,.7) 85%);z-index:2}
+    .overlay1,.overlay2{position:absolute;inset:0;z-index:2}
+    .overlay1{background:linear-gradient(180deg,rgba(3,16,242,.05) 0%,rgba(3,16,242,.05) 30%,rgba(3,16,242,.6) 85%)}
+    .overlay2{background:linear-gradient(90deg,rgba(3,16,242,.15) 0%,rgba(3,16,242,.02) 50%,rgba(3,16,242,.2) 100%)}
+    .content{position:relative;z-index:6;padding:24px 20px 14px;max-width:760px}
+    .brand-title h1{font-size:30px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+    .big-title{margin-top:28px;font-weight:900;line-height:.85;letter-spacing:-1.5px;font-size:52px;text-transform:uppercase}
+    .big-title .line1{color:#C8C8C8;display:block;font-weight:900;letter-spacing:-1.2px;opacity:.85}
+    .big-title .line2{display:block;font-weight:900;letter-spacing:-1.2px;margin-top:2px}
+    .big-title .line2 .white-part{color:#C8C8C8;opacity:.85}
+    .big-title .line2 .gray-part{color:#6a6a6a;font-weight:900;margin-left:8px;opacity:.75}
+    @media(min-width:400px){.big-title{font-size:56px}}
+    .info{margin-top:22px;display:flex;gap:14px}
+    .icon-circle{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .info-text .main{font-size:14px;font-weight:700;color:#fff;line-height:1.35}
+    .info-text .sub{font-size:12px;color:#d0d6ff;margin-top:3px}
+    .wa-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0310F2;font-weight:900;font-size:15px;padding:14px 24px;border-radius:999px;cursor:pointer;border:0;text-decoration:none}
+    .section{padding:10px 20px 30px;background:transparent;border-top:1px solid rgba(255,255,255,.25);position:relative;z-index:10;min-height:80vh}
+    .chips{display:flex;gap:8px;overflow:auto;padding:16px 0;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;white-space:nowrap;cursor:pointer;flex-shrink:0}
+    .chip.on{background:#fff;color:#0310F2;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:160px;position:relative;z-index:10}
+    @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .card{background:#0f0f0f;border:1px solid rgba(255,255,255,.25);border-radius:14px;overflow:hidden;cursor:pointer;position:relative;z-index:10;transition:all .18s}
+    .card:hover{transform:translateY(-2px)}
+    .card.on{border-color:#fff;box-shadow:0 0 0 2px #fff}
+    .cover{aspect-ratio:3/4;position:relative;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
+    .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .cover-fallback{color:#9aa0a6;font-size:11px;text-align:center;padding:12px;z-index:1}
+    .badge-num{position:absolute;top:8px;right:8px;background:#fff;color:#0310F2;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;z-index:3}
+    .badge-genre{position:absolute;bottom:8px;left:8px;background:rgba(3,16,242,.92);color:#fff;font-size:8px;font-weight:800;padding:4px 8px;border-radius:999px;z-index:3}
+    .foot{padding:10px;background:#111;text-align:center}
+    .ft{font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .fc{font-size:10px;color:#9aa0a6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sticky{position:fixed;bottom:0;left:0;right:0;background:rgba(3,16,242,.95);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.3);padding:14px 20px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .search-wrap{margin:14px 0 12px;max-width:560px;position:relative;z-index:11;display:flex;gap:10px;flex-wrap:wrap}
+    #q,#cust{flex:1;min-width:180px;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:14px;outline:none}
+    #q::placeholder,#cust::placeholder{color:#d0d6ff}
+    #q:focus,#cust:focus{border-color:#fff;background:rgba(255,255,255,.24)}
+    #noResult{grid-column:1/-1;padding:40px;text-align:center;color:rgba(255,255,255,.8);font-size:14px;display:none}
+    .ps-rain-full{position:fixed;top:0;left:0;width:100%;height:100vh;overflow:hidden;z-index:5;pointer-events:none}
+    .ps-rain-header{position:absolute;inset:0;overflow:hidden;z-index:4;pointer-events:none}
+    .ps-drop{position:absolute;top:-100px;user-select:none;will-change:transform;animation-name:psFallNormal;animation-timing-function:linear;animation-iteration-count:infinite;font-weight:900;opacity:0}
+    @keyframes psFallNormal{0%{transform:translateY(-100px) translateX(0) rotate(0deg) scale(.8);opacity:0}10%{opacity:.95}80%{opacity:.85}100%{transform:translateY(110vh) translateX(40px) rotate(360deg) scale(1.2);opacity:0}}
+    @keyframes psFallHeaderNormal{0%{transform:translateY(-100px) translateX(0) rotate(0deg) scale(.8);opacity:0}10%{opacity:.9}85%{opacity:.7}100%{transform:translateY(400px) translateX(20px) rotate(360deg) scale(1.2);opacity:0}}
+    .ps-drop.triangle{color:#fff;text-shadow:0 0 6px #fff,0 0 12px #fff}
+    .ps-drop.circle{color:#ff4a4a;text-shadow:0 0 6px #ff4a4a,0 0 12px #ff4a4a}
+    .ps-drop.x{color:#5ad8ff;text-shadow:0 0 6px #5ad8ff,0 0 12px #5ad8ff}
+    .ps-drop.square{color:#ff8cff;text-shadow:0 0 6px #ff8cff,0 0 12px #ff8cff}
+  </style>
+</head>
+<body>
+  <div class="ps-rain-full" id="psRainFull"></div>
+  <div class="header">
+    <div class="ps-rain-header" id="psRainHeader"></div>
+    <div class="bg-vignette"></div><div class="overlay1"></div><div class="overlay2"></div>
+    <div class="content">
+      <div class="brand-title"><h1>ALI GAMES</h1></div>
+      <div class="big-title">
+        <span class="line1">SALES &amp;</span>
+        <span class="line2"><span class="white-part">SERVICE</span><span class="gray-part">PS</span></span>
+      </div>
+      <div class="info">
+        <div class="icon-circle">📍</div>
+        <div class="info-text">
+          <div class="main">Jln Ahmad Yani No 238<br>Jaya Plaza Lantai Dasar Blok I No 10</div>
+          <div class="sub">Bandung Kota</div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="icon-circle">✔</div>
+        <div class="info-text">
+          <div class="main"><a href="https://wa.me/62895708629977" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:none">WA: 0895708629977</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="search-wrap">
+      <input id="q" placeholder="🔍 Cari judul game...">
+      <input id="cust" placeholder="Nama pembeli">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div id="noResult">
+      ❌ Tidak ada hasil untuk "<span id="kw"></span>"<br><br>
+      <button type="button" onclick="clearSearch()" style="background:#fff;color:#0310F2;padding:10px 20px;border-radius:999px;border:0;font-weight:800;cursor:pointer;margin-top:10px">Tampilkan Semua</button>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div id="cnt" style="font-weight:600;font-size:13px">Menyiapkan daftar game...</div>
+    <button type="button" class="wa-btn" onclick="openEditor()">🛒 Order PS4</button>
+  </div>
+
+  <div id="orderEditor" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;padding:20px">
+    <div style="background:#111;border:1px solid #222;border-radius:16px;max-width:520px;width:100%;padding:18px">
+      <div style="font-weight:800;margin-bottom:10px;color:#fff;font-size:16px">Pesanan PS4 - Ali Games</div>
+      <textarea id="orderText" style="width:100%;min-height:220px;background:#0a0a0a;border:1px solid #222;color:#fff;padding:12px;border-radius:10px;font-size:13px;resize:vertical"></textarea>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button type="button" class="wa-btn" onclick="sendEdited()">Kirim ke WA</button>
+        <button type="button" class="wa-btn" style="background:rgba(255,255,255,.18);color:#fff" onclick="closeEditor()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENRE_ID={"Semua":"Semua","Action Adventure":"Aksi & Petualangan","Open World":"Dunia Terbuka","FPS / Shooting":"Tembak-menembak","RPG / Anime / Musou":"RPG / Anime / Perang Massal","Fighting":"Pertarungan","Racing":"Balapan","Sports":"Olahraga","Family / Casual":"Keluarga & Santai"};
+    function genreLabel(g){return GENRE_ID[g]||g;}
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+    let active="Semua";
+    let sel=new Set();
+    const EMBEDDED_GAMES = [
+      {
+            "file": "1. 35MM (CUSA26882).jpg",
+            "title": "35MM",
+            "genre": "Action Adventure",
+            "cover": "covers/1. 35MM (CUSA26882).jpg"
+      },
+      {
+            "file": "2. 3on3 FreeStyle.jfif",
+            "title": "3on3 FreeStyle",
+            "genre": "Sports",
+            "cover": "covers/2. 3on3 FreeStyle.jfif"
+      },
+      {
+            "file": "3. A Plague Tale Innocence (CUSA10812).jfif",
+            "title": "A Plague Tale Innocence",
+            "genre": "Action Adventure",
+            "cover": "covers/3. A Plague Tale Innocence (CUSA10812).jfif"
+      },
+      {
+            "file": "4. A Way Out (CUSA07995).jfif",
+            "title": "A Way Out",
+            "genre": "Action Adventure",
+            "cover": "covers/4. A Way Out (CUSA07995).jfif"
+      },
+      {
+            "file": "5. Ace Combat 7 Skies Unknown (CUSA07202).jfif",
+            "title": "Ace Combat 7 Skies Unknown",
+            "genre": "FPS / Shooting",
+            "cover": "covers/5. Ace Combat 7 Skies Unknown (CUSA07202).jfif"
+      },
+      {
+            "file": "6. Among Us (CUSA27793).jfif",
+            "title": "Among Us",
+            "genre": "Family / Casual",
+            "cover": "covers/6. Among Us (CUSA27793).jfif"
+      },
+      {
+            "file": "7.Rock Band 4.jfif",
+            "title": "Rock Band 4",
+            "genre": "Family / Casual",
+            "cover": "covers/7.Rock Band 4.jfif"
+      },
+      {
+            "file": "8. ARK Survival Evolved (CUSA06782).jfif",
+            "title": "ARK Survival Evolved",
+            "genre": "Open World",
+            "cover": "covers/8. ARK Survival Evolved (CUSA06782).jfif"
+      },
+      {
+            "file": "9. Assassin's Creed Mirage.jfif",
+            "title": "Assassin's Creed Mirage",
+            "genre": "Open World",
+            "cover": "covers/9. Assassin's Creed Mirage.jfif"
+      },
+      {
+            "file": "10. Assassin's Creed Valhalla Ultimate Edition (3).jfif",
+            "title": "Assassin's Creed Valhalla Ultimate Edition",
+            "genre": "Open World",
+            "cover": "covers/10. Assassin's Creed Valhalla Ultimate Edition (3).jfif"
+      },
+      {
+            "file": "11. ATV Drift & Tricks.jfif",
+            "title": "ATV Drift & Tricks",
+            "genre": "Racing",
+            "cover": "covers/11. ATV Drift & Tricks.jfif"
+      },
+      {
+            "file": "12. ATV Renegades.jfif",
+            "title": "ATV Renegades",
+            "genre": "Racing",
+            "cover": "covers/12. ATV Renegades.jfif"
+      },
+      {
+            "file": "13. Baby Shark Sing & Swim Party.jfif",
+            "title": "Baby Shark Sing & Swim Party",
+            "genre": "Family / Casual",
+            "cover": "covers/13. Baby Shark Sing & Swim Party.jfif"
+      },
+      {
+            "file": "14. Back 4 Blood (CUSA14275.jfif",
+            "title": "Back 4 Blood",
+            "genre": "FPS / Shooting",
+            "cover": "covers/14. Back 4 Blood (CUSA14275.jfif"
+      },
+      {
+            "file": "15. Bassmaster Fishing 2022 (CUSA26222).jfif",
+            "title": "Bassmaster Fishing 2022",
+            "genre": "Sports",
+            "cover": "covers/15. Bassmaster Fishing 2022 (CUSA26222).jfif"
+      },
+      {
+            "file": "16. Batman Arkham Knight (CUSA00133).jfif",
+            "title": "Batman Arkham Knight",
+            "genre": "Action Adventure",
+            "cover": "covers/16. Batman Arkham Knight (CUSA00133).jfif"
+      },
+      {
+            "file": "17. Batman Return to Arkham - Arkham Asylum (CUSA04607).jfif",
+            "title": "Batman Return to Arkham - Arkham Asylum",
+            "genre": "Action Adventure",
+            "cover": "covers/17. Batman Return to Arkham - Arkham Asylum (CUSA04607).jfif"
+      },
+      {
+            "file": "18. Batman Return to Arkham - Arkham City (CUSA02000).jfif",
+            "title": "Batman Return to Arkham - Arkham City",
+            "genre": "Action Adventure",
+            "cover": "covers/18. Batman Return to Arkham - Arkham City (CUSA02000).jfif"
+      },
+      {
+            "file": "19. Batman The Enemy Within (CUSA09238).jfif",
+            "title": "Batman The Enemy Within",
+            "genre": "Action Adventure",
+            "cover": "covers/19. Batman The Enemy Within (CUSA09238).jfif"
+      },
+      {
+            "file": "20. Battlefield V (CUSA08670).jfif",
+            "title": "Battlefield V",
+            "genre": "FPS / Shooting",
+            "cover": "covers/20. Battlefield V (CUSA08670).jfif"
+      },
+      {
+            "file": "21. Bayonetta.jfif",
+            "title": "Bayonetta",
+            "genre": "Action Adventure",
+            "cover": "covers/21. Bayonetta.jfif"
+      },
+      {
+            "file": "22. Beach Buggy Racing 2 Island Adventure (CUSA26789).jfif",
+            "title": "Beach Buggy Racing 2 Island Adventure",
+            "genre": "Racing",
+            "cover": "covers/22. Beach Buggy Racing 2 Island Adventure (CUSA26789).jfif"
+      },
+      {
+            "file": "23. Beat Saber (CUSA12878).jfif",
+            "title": "Beat Saber",
+            "genre": "Family / Casual",
+            "cover": "covers/23. Beat Saber (CUSA12878).jfif"
+      },
+      {
+            "file": "24. Biomutant (CUSA09848).jfif",
+            "title": "Biomutant",
+            "genre": "Open World",
+            "cover": "covers/24. Biomutant (CUSA09848).jfif"
+      },
+      {
+            "file": "25. Blackguards 2.jfif",
+            "title": "Blackguards 2",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/25. Blackguards 2.jfif"
+      },
+      {
+            "file": "26. Blair Witch.jfif",
+            "title": "Blair Witch",
+            "genre": "Action Adventure",
+            "cover": "covers/26. Blair Witch.jfif"
+      },
+      {
+            "file": "27. Blood & Truth [PS VR] (CUSA11108).jfif",
+            "title": "Blood & Truth [PS VR]",
+            "genre": "FPS / Shooting",
+            "cover": "covers/27. Blood & Truth [PS VR] (CUSA11108).jfif"
+      },
+      {
+            "file": "28. Bloodborne (CUSA00900).jfif",
+            "title": "Bloodborne",
+            "genre": "Action Adventure",
+            "cover": "covers/28. Bloodborne (CUSA00900).jfif"
+      },
+      {
+            "file": "29. Bloodstained Ritual of the Night (CUSA07953).jfif",
+            "title": "Bloodstained Ritual of the Night",
+            "genre": "Action Adventure",
+            "cover": "covers/29. Bloodstained Ritual of the Night (CUSA07953).jfif"
+      },
+      {
+            "file": "31. Borderlands 3.jfif",
+            "title": "Borderlands 3",
+            "genre": "FPS / Shooting",
+            "cover": "covers/31. Borderlands 3.jfif"
+      },
+      {
+            "file": "32. Borderlands Game of the Year Edition (CUSA10455).jfif",
+            "title": "Borderlands Game of the Year Edition",
+            "genre": "FPS / Shooting",
+            "cover": "covers/32. Borderlands Game of the Year Edition (CUSA10455).jfif"
+      },
+      {
+            "file": "33. Borderlands The Handsome Collection (CUSA02980).jfif",
+            "title": "Borderlands The Handsome Collection",
+            "genre": "FPS / Shooting",
+            "cover": "covers/33. Borderlands The Handsome Collection (CUSA02980).jfif"
+      },
+      {
+            "file": "34. Bramble The Mountain King (CUSA35719).jfif",
+            "title": "Bramble The Mountain King",
+            "genre": "Action Adventure",
+            "cover": "covers/34. Bramble The Mountain King (CUSA35719).jfif"
+      },
+      {
+            "file": "35. Brigandine The Legend of Runersia.jfif",
+            "title": "Brigandine The Legend of Runersia",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/35. Brigandine The Legend of Runersia.jfif"
+      },
+      {
+            "file": "36. Broforce (CUSA00911).jfif",
+            "title": "Broforce",
+            "genre": "Action Adventure",
+            "cover": "covers/36. Broforce (CUSA00911).jfif"
+      },
+      {
+            "file": "37. Bully.jfif",
+            "title": "Bully",
+            "genre": "Open World",
+            "cover": "covers/37. Bully.jfif"
+      },
+      {
+            "file": "38. Burnout Paradise Remasterred.jfif",
+            "title": "Burnout Paradise Remasterred",
+            "genre": "Racing",
+            "cover": "covers/38. Burnout Paradise Remasterred.jfif"
+      },
+      {
+            "file": "39. Call of Duty Black Ops 4.jfif",
+            "title": "Call of Duty Black Ops 4",
+            "genre": "FPS / Shooting",
+            "cover": "covers/39. Call of Duty Black Ops 4.jfif"
+      },
+      {
+            "file": "40. Call of Duty Black Ops 6.jfif",
+            "title": "Call of Duty Black Ops 6",
+            "genre": "FPS / Shooting",
+            "cover": "covers/40. Call of Duty Black Ops 6.jfif"
+      },
+      {
+            "file": "42. Call of Duty Modern Warfare II (CUSA34029).jfif",
+            "title": "Call of Duty Modern Warfare II",
+            "genre": "FPS / Shooting",
+            "cover": "covers/42. Call of Duty Modern Warfare II (CUSA34029).jfif"
+      },
+      {
+            "file": "43. Call of Duty Modern Warfare III (CUSA34029).jfif",
+            "title": "Call of Duty Modern Warfare III",
+            "genre": "FPS / Shooting",
+            "cover": "covers/43. Call of Duty Modern Warfare III (CUSA34029).jfif"
+      },
+      {
+            "file": "44. Call of Duty Modern Warfare Remastered.jfif",
+            "title": "Call of Duty Modern Warfare Remastered",
+            "genre": "FPS / Shooting",
+            "cover": "covers/44. Call of Duty Modern Warfare Remastered.jfif"
+      },
+      {
+            "file": "45. Captain Tsubasa Rise of New Champions (CUSA14896).jfif",
+            "title": "Captain Tsubasa Rise of New Champions",
+            "genre": "Sports",
+            "cover": "covers/45. Captain Tsubasa Rise of New Champions (CUSA14896).jfif"
+      },
+      {
+            "file": "46. Cars 3 Driven to Win.jfif",
+            "title": "Cars 3 Driven to Win",
+            "genre": "Racing",
+            "cover": "covers/46. Cars 3 Driven to Win.jfif"
+      },
+      {
+            "file": "47. Cloudpunk.jfif",
+            "title": "Cloudpunk",
+            "genre": "Open World",
+            "cover": "covers/47. Cloudpunk.jfif"
+      },
+      {
+            "file": "48. Contra Rogue Corps.jfif",
+            "title": "Contra Rogue Corps",
+            "genre": "FPS / Shooting",
+            "cover": "covers/48. Contra Rogue Corps.jfif"
+      },
+      {
+            "file": "49. Control (CUSA11454).jfif",
+            "title": "Control",
+            "genre": "Action Adventure",
+            "cover": "covers/49. Control (CUSA11454).jfif"
+      },
+      {
+            "file": "50. Crash Bandicoot 4 It's About Time (CUSA23470).jfif",
+            "title": "Crash Bandicoot 4 It's About Time",
+            "genre": "Action Adventure",
+            "cover": "covers/50. Crash Bandicoot 4 It's About Time (CUSA23470).jfif"
+      },
+      {
+            "file": "51. Crash Bandicoot N. Sane Trilogy.jfif",
+            "title": "Crash Bandicoot N. Sane Trilogy",
+            "genre": "Action Adventure",
+            "cover": "covers/51. Crash Bandicoot N. Sane Trilogy.jfif"
+      },
+      {
+            "file": "52. Crash Team Racing Nitro-Fueled (CUSA14876).jfif",
+            "title": "Crash Team Racing Nitro-Fueled",
+            "genre": "Racing",
+            "cover": "covers/52. Crash Team Racing Nitro-Fueled (CUSA14876).jfif"
+      },
+      {
+            "file": "53. Crysis Remastered (CUSA18659).jfif",
+            "title": "Crysis Remastered",
+            "genre": "FPS / Shooting",
+            "cover": "covers/53. Crysis Remastered (CUSA18659).jfif"
+      },
+      {
+            "file": "55. Dangerous Golf.jfif",
+            "title": "Dangerous Golf",
+            "genre": "Sports",
+            "cover": "covers/55. Dangerous Golf.jfif"
+      },
+      {
+            "file": "56. Darksiders Genesis.jfif",
+            "title": "Darksiders Genesis",
+            "genre": "Action Adventure",
+            "cover": "covers/56. Darksiders Genesis.jfif"
+      },
+      {
+            "file": "57. Darksiders II.jfif",
+            "title": "Darksiders II",
+            "genre": "Action Adventure",
+            "cover": "covers/57. Darksiders II.jfif"
+      },
+      {
+            "file": "58. Darksiders III (CUSA08798).jfif",
+            "title": "Darksiders III",
+            "genre": "Action Adventure",
+            "cover": "covers/58. Darksiders III (CUSA08798).jfif"
+      },
+      {
+            "file": "59. Daymare 1998 (CUSA17082).jfif",
+            "title": "Daymare 1998",
+            "genre": "Action Adventure",
+            "cover": "covers/59. Daymare 1998 (CUSA17082).jfif"
+      },
+      {
+            "file": "60. Days Gone.jfif",
+            "title": "Days Gone",
+            "genre": "Open World",
+            "cover": "covers/60. Days Gone.jfif"
+      },
+      {
+            "file": "61. Dead Island 2 (CUSA27043).jfif",
+            "title": "Dead Island 2",
+            "genre": "Action Adventure",
+            "cover": "covers/61. Dead Island 2 (CUSA27043).jfif"
+      },
+      {
+            "file": "63. Dead Island Riptide Definitive Edition.jfif",
+            "title": "Dead Island Riptide Definitive Edition",
+            "genre": "Action Adventure",
+            "cover": "covers/63. Dead Island Riptide Definitive Edition.jfif"
+      },
+      {
+            "file": "64. Dead or Alive 6.jfif",
+            "title": "Dead or Alive 6",
+            "genre": "Fighting",
+            "cover": "covers/64. Dead or Alive 6.jfif"
+      },
+      {
+            "file": "65. Death Stranding (CUSA12605) (2).jfif",
+            "title": "Death Stranding",
+            "genre": "Open World",
+            "cover": "covers/65. Death Stranding (CUSA12605) (2).jfif"
+      },
+      {
+            "file": "66. Demon Slayer Kimetsu no Yaiba - The Hinokami Chronicles 2 Deluxe Edition (CUSA44357).jfif",
+            "title": "Demon Slayer Kimetsu no Yaiba - The Hinokami Chronicles 2 Deluxe Edition",
+            "genre": "Action Adventure",
+            "cover": "covers/66. Demon Slayer Kimetsu no Yaiba - The Hinokami Chronicles 2 Deluxe Edition (CUSA44357).jfif"
+      },
+      {
+            "file": "67. Descenders (2).jfif",
+            "title": "Descenders",
+            "genre": "Racing",
+            "cover": "covers/67. Descenders (2).jfif"
+      },
+      {
+            "file": "68. Destroy All Humans! (2).jfif",
+            "title": "Destroy All Humans!",
+            "genre": "Open World",
+            "cover": "covers/68. Destroy All Humans! (2).jfif"
+      },
+      {
+            "file": "69. Detroit Become Human.jfif",
+            "title": "Detroit Become Human",
+            "genre": "Action Adventure",
+            "cover": "covers/69. Detroit Become Human.jfif"
+      },
+      {
+            "file": "70. Devil May Cry 5 (CUSA08161) (2).jfif",
+            "title": "Devil May Cry 5",
+            "genre": "Action Adventure",
+            "cover": "covers/70. Devil May Cry 5 (CUSA08161) (2).jfif"
+      },
+      {
+            "file": "71. Diablo III.jfif",
+            "title": "Diablo III",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/71. Diablo III.jfif"
+      },
+      {
+            "file": "72. Digimon Story Cyber Sleuth - Hacker's Memory (CUSA09977).jfif",
+            "title": "Digimon Story Cyber Sleuth - Hacker's Memory",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/72. Digimon Story Cyber Sleuth - Hacker's Memory (CUSA09977).jfif"
+      },
+      {
+            "file": "73. DIRT 5 (CUSA16194).jfif",
+            "title": "DIRT 5",
+            "genre": "Racing",
+            "cover": "covers/73. DIRT 5 (CUSA16194).jfif"
+      },
+      {
+            "file": "74. DiRT Rally 2.0 (CUSA12747).jfif",
+            "title": "DiRT Rally 2.0",
+            "genre": "Racing",
+            "cover": "covers/74. DiRT Rally 2.0 (CUSA12747).jfif"
+      },
+      {
+            "file": "75. Dishonored Death of the Outsider.jfif",
+            "title": "Dishonored Death of the Outsider",
+            "genre": "Action Adventure",
+            "cover": "covers/75. Dishonored Death of the Outsider.jfif"
+      },
+      {
+            "file": "76. Dissidia Final Fantasy NT.jfif",
+            "title": "Dissidia Final Fantasy NT",
+            "genre": "Fighting",
+            "cover": "covers/76. Dissidia Final Fantasy NT.jfif"
+      },
+      {
+            "file": "77. Divinity Original Sin - Enhanced Edition (CUSA02762).jfif",
+            "title": "Divinity Original Sin - Enhanced Edition",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/77. Divinity Original Sin - Enhanced Edition (CUSA02762).jfif"
+      },
+      {
+            "file": "79. DOOM Eternal (CUSA13275) (2).jfif",
+            "title": "DOOM Eternal",
+            "genre": "FPS / Shooting",
+            "cover": "covers/79. DOOM Eternal (CUSA13275) (2).jfif"
+      },
+      {
+            "file": "80. Doraemon Story of Seasons (CUSA18501) (2).jfif",
+            "title": "Doraemon Story of Seasons",
+            "genre": "Family / Casual",
+            "cover": "covers/80. Doraemon Story of Seasons (CUSA18501) (2).jfif"
+      },
+      {
+            "file": "81. Dragon Quest Heroes II (CUSA06769) (2).jfif",
+            "title": "Dragon Quest Heroes II",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/81. Dragon Quest Heroes II (CUSA06769) (2).jfif"
+      },
+      {
+            "file": "82. Dying Light.jfif",
+            "title": "Dying Light",
+            "genre": "Open World",
+            "cover": "covers/82. Dying Light.jfif"
+      },
+      {
+            "file": "83. Dying Light 2 Stay Human (CUSA12584).jfif",
+            "title": "Dying Light 2 Stay Human",
+            "genre": "Open World",
+            "cover": "covers/83. Dying Light 2 Stay Human (CUSA12584).jfif"
+      },
+      {
+            "file": "84. Dynasty Warriors 9 Empires (CUSA24463).jfif",
+            "title": "Dynasty Warriors 9 Empires",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/84. Dynasty Warriors 9 Empires (CUSA24463).jfif"
+      },
+      {
+            "file": "85. EA FC 27.jfif",
+            "title": "EA FC 27",
+            "genre": "Sports",
+            "cover": "covers/85. EA FC 27.jfif"
+      },
+      {
+            "file": "86. Eleven Summer 2027.jfif",
+            "title": "Eleven Summer 2027",
+            "genre": "Family / Casual",
+            "cover": "covers/86. Eleven Summer 2027.jfif"
+      },
+      {
+            "file": "87. Erica.jfif",
+            "title": "Erica",
+            "genre": "Action Adventure",
+            "cover": "covers/87. Erica.jfif"
+      },
+      {
+            "file": "88. Fallout 4 (CUSA02962).jfif",
+            "title": "Fallout 4",
+            "genre": "Open World",
+            "cover": "covers/88. Fallout 4 (CUSA02962).jfif"
+      },
+      {
+            "file": "89. Far Cry Primal Apex Edition.jfif",
+            "title": "Far Cry Primal Apex Edition",
+            "genre": "Open World",
+            "cover": "covers/89. Far Cry Primal Apex Edition.jfif"
+      },
+      {
+            "file": "90. FateEXTELLA LINK (CUSA12154).jfif",
+            "title": "FateEXTELLA LINK",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/90. FateEXTELLA LINK (CUSA12154).jfif"
+      },
+      {
+            "file": "91. Ghost of Tsushima Director's Cut.jfif",
+            "title": "Ghost of Tsushima Director's Cut",
+            "genre": "Open World",
+            "cover": "covers/91. Ghost of Tsushima Director's Cut.jfif"
+      },
+      {
+            "file": "92. God of War (2018) (CUSA07410).jfif",
+            "title": "God of War",
+            "genre": "Action Adventure",
+            "cover": "covers/92. God of War (2018) (CUSA07410).jfif"
+      },
+      {
+            "file": "93. God of War Ragnarok (CUSA34386).jfif",
+            "title": "God of War Ragnarok",
+            "genre": "Action Adventure",
+            "cover": "covers/93. God of War Ragnarok (CUSA34386).jfif"
+      },
+      {
+            "file": "94. Gran Turismo 7 (CUSA24769).jfif",
+            "title": "Gran Turismo 7",
+            "genre": "Racing",
+            "cover": "covers/94. Gran Turismo 7 (CUSA24769).jfif"
+      },
+      {
+            "file": "95. Grand Theft Auto V.jfif",
+            "title": "Grand Theft Auto V",
+            "genre": "Open World",
+            "cover": "covers/95. Grand Theft Auto V.jfif"
+      },
+      {
+            "file": "97. Grand Theft Auto San Andreas (CUSA03541).jfif",
+            "title": "Grand Theft Auto San Andreas",
+            "genre": "Open World",
+            "cover": "covers/97. Grand Theft Auto San Andreas (CUSA03541).jfif"
+      },
+      {
+            "file": "99. Harvest Moon Save the Homeland [PS2].jfif",
+            "title": "Harvest Moon Save the Homeland [PS2]",
+            "genre": "Family / Casual",
+            "cover": "covers/99. Harvest Moon Save the Homeland [PS2].jfif"
+      },
+      {
+            "file": "100. Hogwarts Legacy (CUSA12771).jfif",
+            "title": "Hogwarts Legacy",
+            "genre": "Open World",
+            "cover": "covers/100. Hogwarts Legacy (CUSA12771).jfif"
+      },
+      {
+            "file": "101. Horizon Zero Dawn Complete Edition (CUSA10237).jfif",
+            "title": "Horizon Zero Dawn Complete Edition",
+            "genre": "Open World",
+            "cover": "covers/101. Horizon Zero Dawn Complete Edition (CUSA10237).jfif"
+      },
+      {
+            "file": "102. Hot Wheels Unleashed 2 Turbocharged (CUSA35583).jfif",
+            "title": "Hot Wheels Unleashed 2 Turbocharged",
+            "genre": "Racing",
+            "cover": "covers/102. Hot Wheels Unleashed 2 Turbocharged (CUSA35583).jfif"
+      },
+      {
+            "file": "103. inFAMOUS First Light (3).jfif",
+            "title": "inFAMOUS First Light",
+            "genre": "Open World",
+            "cover": "covers/103. inFAMOUS First Light (3).jfif"
+      },
+      {
+            "file": "104. inFAMOUS Second Son (CUSA00004).jfif",
+            "title": "inFAMOUS Second Son",
+            "genre": "Open World",
+            "cover": "covers/104. inFAMOUS Second Son (CUSA00004).jfif"
+      },
+      {
+            "file": "105. Injustice Gods Among Us - Ultimate Edition (CUSA00079).jfif",
+            "title": "Injustice Gods Among Us - Ultimate Edition",
+            "genre": "Fighting",
+            "cover": "covers/105. Injustice Gods Among Us - Ultimate Edition (CUSA00079).jfif"
+      },
+      {
+            "file": "106. Inside (CUSA02754).jfif",
+            "title": "Inside",
+            "genre": "Action Adventure",
+            "cover": "covers/106. Inside (CUSA02754).jfif"
+      },
+      {
+            "file": "107. Isonzo Ultimate Edition (CUSA30473).jfif",
+            "title": "Isonzo Ultimate Edition",
+            "genre": "FPS / Shooting",
+            "cover": "covers/107. Isonzo Ultimate Edition (CUSA30473).jfif"
+      },
+      {
+            "file": "108. It Takes Two.jfif",
+            "title": "It Takes Two",
+            "genre": "Family / Casual",
+            "cover": "covers/108. It Takes Two.jfif"
+      },
+      {
+            "file": "109. Judgment (CUSA13197).jfif",
+            "title": "Judgment",
+            "genre": "Action Adventure",
+            "cover": "covers/109. Judgment (CUSA13197).jfif"
+      },
+      {
+            "file": "110. Jumanji The Video Game (CUSA14807).jfif",
+            "title": "Jumanji The Video Game",
+            "genre": "Action Adventure",
+            "cover": "covers/110. Jumanji The Video Game (CUSA14807).jfif"
+      },
+      {
+            "file": "111. JUMP FORCE.jfif",
+            "title": "JUMP FORCE",
+            "genre": "Fighting",
+            "cover": "covers/111. JUMP FORCE.jfif"
+      },
+      {
+            "file": "112. Just Cause 4 (CUSA09264).jfif",
+            "title": "Just Cause 4",
+            "genre": "Open World",
+            "cover": "covers/112. Just Cause 4 (CUSA09264).jfif"
+      },
+      {
+            "file": "113. Kamen Rider Climax Fighters (CUSA09534).jfif",
+            "title": "Kamen Rider Climax Fighters",
+            "genre": "Fighting",
+            "cover": "covers/113. Kamen Rider Climax Fighters (CUSA09534).jfif"
+      },
+      {
+            "file": "114. Kena Bridge of Spirits (CUSA25000).jfif",
+            "title": "Kena Bridge of Spirits",
+            "genre": "Action Adventure",
+            "cover": "covers/114. Kena Bridge of Spirits (CUSA25000).jfif"
+      },
+      {
+            "file": "115. Kingdom Hearts III (CUSA12025).jfif",
+            "title": "Kingdom Hearts III",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/115. Kingdom Hearts III (CUSA12025).jfif"
+      },
+      {
+            "file": "116. Kung Fu Panda Showdown of Legendary Legends (CUSA02591).jfif",
+            "title": "Kung Fu Panda Showdown of Legendary Legends",
+            "genre": "Fighting",
+            "cover": "covers/116. Kung Fu Panda Showdown of Legendary Legends (CUSA02591).jfif"
+      },
+      {
+            "file": "117. LEGO City Undercover.jfif",
+            "title": "LEGO City Undercover",
+            "genre": "Family / Casual",
+            "cover": "covers/117. LEGO City Undercover.jfif"
+      },
+      {
+            "file": "118. LEGO Marvel Super Heroes 2.jfif",
+            "title": "LEGO Marvel Super Heroes 2",
+            "genre": "Family / Casual",
+            "cover": "covers/118. LEGO Marvel Super Heroes 2.jfif"
+      },
+      {
+            "file": "119. LEGO Ninjago The Movie Videogame.jfif",
+            "title": "LEGO Ninjago The Movie Videogame",
+            "genre": "Family / Casual",
+            "cover": "covers/119. LEGO Ninjago The Movie Videogame.jfif"
+      },
+      {
+            "file": "120. Little Nightmares II (CUSA12779).jfif",
+            "title": "Little Nightmares II",
+            "genre": "Action Adventure",
+            "cover": "covers/120. Little Nightmares II (CUSA12779).jfif"
+      },
+      {
+            "file": "121. Little Nightmares 3 Deluxe Edition.jfif",
+            "title": "Little Nightmares 3 Deluxe Edition",
+            "genre": "Action Adventure",
+            "cover": "covers/121. Little Nightmares 3 Deluxe Edition.jfif"
+      },
+      {
+            "file": "122. LudoXXL (CUSA39446).jfif",
+            "title": "LudoXXL",
+            "genre": "Family / Casual",
+            "cover": "covers/122. LudoXXL (CUSA39446).jfif"
+      },
+      {
+            "file": "123. Mafia II Definitive Edition (CUSA17761).jfif",
+            "title": "Mafia II Definitive Edition",
+            "genre": "Open World",
+            "cover": "covers/123. Mafia II Definitive Edition (CUSA17761).jfif"
+      },
+      {
+            "file": "124. Marvel's Spider-Man (CUSA11993).jfif",
+            "title": "Marvel's Spider-Man",
+            "genre": "Action Adventure",
+            "cover": "covers/124. Marvel's Spider-Man (CUSA11993).jfif"
+      },
+      {
+            "file": "125. Marvel's Spider-Man Miles Morales (CUSA17722).jfif",
+            "title": "Marvel's Spider-Man Miles Morales",
+            "genre": "Action Adventure",
+            "cover": "covers/125. Marvel's Spider-Man Miles Morales (CUSA17722).jfif"
+      },
+      {
+            "file": "126. Minecraft.jfif",
+            "title": "Minecraft",
+            "genre": "Family / Casual",
+            "cover": "covers/126. Minecraft.jfif"
+      },
+      {
+            "file": "127. Minecraft Dungeons.jfif",
+            "title": "Minecraft Dungeons",
+            "genre": "Action Adventure",
+            "cover": "covers/127. Minecraft Dungeons.jfif"
+      },
+      {
+            "file": "128. Minecraft Story Mode.jfif",
+            "title": "Minecraft Story Mode",
+            "genre": "Family / Casual",
+            "cover": "covers/128. Minecraft Story Mode.jfif"
+      },
+      {
+            "file": "129. Monkey King Hero is Back (CUSA08735).jfif",
+            "title": "Monkey King Hero is Back",
+            "genre": "Action Adventure",
+            "cover": "covers/129. Monkey King Hero is Back (CUSA08735).jfif"
+      },
+      {
+            "file": "130. Mortal Kombat.jfif",
+            "title": "Mortal Kombat",
+            "genre": "Fighting",
+            "cover": "covers/130. Mortal Kombat.jfif"
+      },
+      {
+            "file": "131. Moto Racer 4 Deluxe Edition (CUSA05029).jfif",
+            "title": "Moto Racer 4 Deluxe Edition",
+            "genre": "Racing",
+            "cover": "covers/131. Moto Racer 4 Deluxe Edition (CUSA05029).jfif"
+      },
+      {
+            "file": "132. MotoGP 25 (CUSA53165).jfif",
+            "title": "MotoGP 25",
+            "genre": "Racing",
+            "cover": "covers/132. MotoGP 25 (CUSA53165).jfif"
+      },
+      {
+            "file": "133. MXGP3 - The Official Motocross Videogame.jfif",
+            "title": "MXGP3 - The Official Motocross Videogame",
+            "genre": "Racing",
+            "cover": "covers/133. MXGP3 - The Official Motocross Videogame.jfif"
+      },
+      {
+            "file": "134. Naruto to Boruto Shinobi Striker.jfif",
+            "title": "Naruto to Boruto Shinobi Striker",
+            "genre": "Fighting",
+            "cover": "covers/134. Naruto to Boruto Shinobi Striker.jfif"
+      },
+      {
+            "file": "135. Naruto x Boruto Ultimate Ninja Storm Connections Ultimate Edition (CUSA32836).jfif",
+            "title": "Naruto x Boruto Ultimate Ninja Storm Connections Ultimate Edition",
+            "genre": "Fighting",
+            "cover": "covers/135. Naruto x Boruto Ultimate Ninja Storm Connections Ultimate Edition (CUSA32836).jfif"
+      },
+      {
+            "file": "136. NBA 2K Playgrounds 2 (CUSA13619).jfif",
+            "title": "NBA 2K Playgrounds 2",
+            "genre": "Sports",
+            "cover": "covers/136. NBA 2K Playgrounds 2 (CUSA13619).jfif"
+      },
+      {
+            "file": "137. Need for Speed Heat Deluxe Edition (CUSA15090).jfif",
+            "title": "Need for Speed Heat Deluxe Edition",
+            "genre": "Racing",
+            "cover": "covers/137. Need for Speed Heat Deluxe Edition (CUSA15090).jfif"
+      },
+      {
+            "file": "138. Need for Speed Payback Deluxe Edition (CUSA05999).jfif",
+            "title": "Need for Speed Payback Deluxe Edition",
+            "genre": "Racing",
+            "cover": "covers/138. Need for Speed Payback Deluxe Edition (CUSA05999).jfif"
+      },
+      {
+            "file": "139. Nickelodeon All-Star Brawl.jfif",
+            "title": "Nickelodeon All-Star Brawl",
+            "genre": "Fighting",
+            "cover": "covers/139. Nickelodeon All-Star Brawl.jfif"
+      },
+      {
+            "file": "140. One Piece Odyssey (CUSA20374).jfif",
+            "title": "One Piece Odyssey",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/140. One Piece Odyssey (CUSA20374).jfif"
+      },
+      {
+            "file": "141. PES 2027 bitbox.jfif",
+            "title": "PES 2027 bitbox",
+            "genre": "Sports",
+            "cover": "covers/141. PES 2027 bitbox.jfif"
+      },
+      {
+            "file": "143. Prince of Persia The Lost Crown (CUSA36582).jfif",
+            "title": "Prince of Persia The Lost Crown",
+            "genre": "Action Adventure",
+            "cover": "covers/143. Prince of Persia The Lost Crown (CUSA36582).jfif"
+      },
+      {
+            "file": "144. Pummel Party (CUSA18824).jfif",
+            "title": "Pummel Party",
+            "genre": "Family / Casual",
+            "cover": "covers/144. Pummel Party (CUSA18824).jfif"
+      },
+      {
+            "file": "145. Puyo Puyo Tetris.jfif",
+            "title": "Puyo Puyo Tetris",
+            "genre": "Family / Casual",
+            "cover": "covers/145. Puyo Puyo Tetris.jfif"
+      },
+      {
+            "file": "146. Rabbids Party of Legends (CUSA27236).jfif",
+            "title": "Rabbids Party of Legends",
+            "genre": "Family / Casual",
+            "cover": "covers/146. Rabbids Party of Legends (CUSA27236).jfif"
+      },
+      {
+            "file": "147. Rayman Legends (CUSA00031).jfif",
+            "title": "Rayman Legends",
+            "genre": "Family / Casual",
+            "cover": "covers/147. Rayman Legends (CUSA00031).jfif"
+      },
+      {
+            "file": "148. Red Dead Redemption 1.jfif",
+            "title": "Red Dead Redemption 1",
+            "genre": "Open World",
+            "cover": "covers/148. Red Dead Redemption 1.jfif"
+      },
+      {
+            "file": "149. Red Dead Redemption 2.jfif",
+            "title": "Red Dead Redemption 2",
+            "genre": "Open World",
+            "cover": "covers/149. Red Dead Redemption 2.jfif"
+      },
+      {
+            "file": "150. Resident Evil 2 (CUSA09171).jfif",
+            "title": "Resident Evil 2",
+            "genre": "Action Adventure",
+            "cover": "covers/150. Resident Evil 2 (CUSA09171).jfif"
+      },
+      {
+            "file": "151. Resident Evil 4 Remake.jfif",
+            "title": "Resident Evil 4 Remake",
+            "genre": "Action Adventure",
+            "cover": "covers/151. Resident Evil 4 Remake.jfif"
+      },
+      {
+            "file": "152. Resident Evil 7 Biohazard.jfif",
+            "title": "Resident Evil 7 Biohazard",
+            "genre": "Action Adventure",
+            "cover": "covers/152. Resident Evil 7 Biohazard.jfif"
+      },
+      {
+            "file": "153. Ride 3.jfif",
+            "title": "Ride 3",
+            "genre": "Racing",
+            "cover": "covers/153. Ride 3.jfif"
+      },
+      {
+            "file": "154. Road Rash Jailbreak.jfif",
+            "title": "Road Rash Jailbreak",
+            "genre": "Racing",
+            "cover": "covers/154. Road Rash Jailbreak.jfif"
+      },
+      {
+            "file": "156. Sengoku Basara 4 Sumeragi (CUSA01159).jfif",
+            "title": "Sengoku Basara 4 Sumeragi",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/156. Sengoku Basara 4 Sumeragi (CUSA01159).jfif"
+      },
+      {
+            "file": "157. Sengoku Basara Sanada Yukimura-Den.jfif",
+            "title": "Sengoku Basara Sanada Yukimura-Den",
+            "genre": "RPG / Anime / Musou",
+            "cover": "covers/157. Sengoku Basara Sanada Yukimura-Den.jfif"
+      },
+      {
+            "file": "158. Shadow of the Colossus (CUSA08809).jfif",
+            "title": "Shadow of the Colossus",
+            "genre": "Action Adventure",
+            "cover": "covers/158. Shadow of the Colossus (CUSA08809).jfif"
+      },
+      {
+            "file": "159. Sniper Elite Resistance (CUSA44067).jfif",
+            "title": "Sniper Elite Resistance",
+            "genre": "FPS / Shooting",
+            "cover": "covers/159. Sniper Elite Resistance (CUSA44067).jfif"
+      },
+      {
+            "file": "160. Sniper Ghost Warrior 3 (CUSA04868).jfif",
+            "title": "Sniper Ghost Warrior 3",
+            "genre": "FPS / Shooting",
+            "cover": "covers/160. Sniper Ghost Warrior 3 (CUSA04868).jfif"
+      },
+      {
+            "file": "161. Sniper Ghost Warrior Contracts.jfif",
+            "title": "Sniper Ghost Warrior Contracts",
+            "genre": "FPS / Shooting",
+            "cover": "covers/161. Sniper Ghost Warrior Contracts.jfif"
+      },
+      {
+            "file": "162. SnowRunner (CUSA17425).jfif",
+            "title": "SnowRunner",
+            "genre": "Racing",
+            "cover": "covers/162. SnowRunner (CUSA17425).jfif"
+      },
+      {
+            "file": "163. Sonic Frontiers.jfif",
+            "title": "Sonic Frontiers",
+            "genre": "Action Adventure",
+            "cover": "covers/163. Sonic Frontiers.jfif"
+      },
+      {
+            "file": "164. Sonic Mania.jfif",
+            "title": "Sonic Mania",
+            "genre": "Action Adventure",
+            "cover": "covers/164. Sonic Mania.jfif"
+      },
+      {
+            "file": "165. Sonic Origins.jfif",
+            "title": "Sonic Origins",
+            "genre": "Action Adventure",
+            "cover": "covers/165. Sonic Origins.jfif"
+      },
+      {
+            "file": "166. Sonic Racing CrossWorlds (CUSA35016).jfif",
+            "title": "Sonic Racing CrossWorlds",
+            "genre": "Racing",
+            "cover": "covers/166. Sonic Racing CrossWorlds (CUSA35016).jfif"
+      },
+      {
+            "file": "167. SpongeBob SquarePants Battle for Bikini Bottom - Rehydrated.jfif",
+            "title": "SpongeBob SquarePants Battle for Bikini Bottom - Rehydrated",
+            "genre": "Family / Casual",
+            "cover": "covers/167. SpongeBob SquarePants Battle for Bikini Bottom - Rehydrated.jfif"
+      },
+      {
+            "file": "168. SpongeBob SquarePants The Cosmic Shake (CUSA30579).jfif",
+            "title": "SpongeBob SquarePants The Cosmic Shake",
+            "genre": "Family / Casual",
+            "cover": "covers/168. SpongeBob SquarePants The Cosmic Shake (CUSA30579).jfif"
+      },
+      {
+            "file": "169. Spyro Reignited Trilogy (CUSA12085).jfif",
+            "title": "Spyro Reignited Trilogy",
+            "genre": "Action Adventure",
+            "cover": "covers/169. Spyro Reignited Trilogy (CUSA12085).jfif"
+      },
+      {
+            "file": "170. Stray Bahasa Indonesia.jfif",
+            "title": "Stray Bahasa Indonesia",
+            "genre": "Open World",
+            "cover": "covers/170. Stray Bahasa Indonesia.jfif"
+      },
+      {
+            "file": "171. Street Fighter 6.jfif",
+            "title": "Street Fighter 6",
+            "genre": "Fighting",
+            "cover": "covers/171. Street Fighter 6.jfif"
+      },
+      {
+            "file": "172. Super Bomberman R 2 (CUSA33085).jfif",
+            "title": "Super Bomberman R 2",
+            "genre": "Fighting",
+            "cover": "covers/172. Super Bomberman R 2 (CUSA33085).jfif"
+      },
+      {
+            "file": "173. The Evil Within 2.jfif",
+            "title": "The Evil Within 2",
+            "genre": "Action Adventure",
+            "cover": "covers/173. The Evil Within 2.jfif"
+      },
+      {
+            "file": "174. The Last of Us Part II (CUSA10249).jfif",
+            "title": "The Last of Us Part II",
+            "genre": "Action Adventure",
+            "cover": "covers/174. The Last of Us Part II (CUSA10249).jfif"
+      },
+      {
+            "file": "175. The Last of Us Remastered.jfif",
+            "title": "The Last of Us Remastered",
+            "genre": "FPS / Shooting",
+            "cover": "covers/175. The Last of Us Remastered.jfif"
+      },
+      {
+            "file": "176. The Warriors.jfif",
+            "title": "The Warriors",
+            "genre": "Action Adventure",
+            "cover": "covers/176. The Warriors.jfif"
+      },
+      {
+            "file": "177. Titanfall 2 (CUSA04027).jfif",
+            "title": "Titanfall 2",
+            "genre": "FPS / Shooting",
+            "cover": "covers/177. Titanfall 2 (CUSA04027).jfif"
+      },
+      {
+            "file": "178. Tony Hawk's Pro Skater 1 + 2 (CUSA20464).jfif",
+            "title": "Tony Hawk's Pro Skater 1 + 2",
+            "genre": "Sports",
+            "cover": "covers/178. Tony Hawk's Pro Skater 1 + 2 (CUSA20464).jfif"
+      },
+      {
+            "file": "179. Tony Hawk's Pro Skater 3 + 4 (CUSA44732).jfif",
+            "title": "Tony Hawk's Pro Skater 3 + 4",
+            "genre": "Sports",
+            "cover": "covers/179. Tony Hawk's Pro Skater 3 + 4 (CUSA44732).jfif"
+      },
+      {
+            "file": "180. Uncharted 4 A Thief's End.jfif",
+            "title": "Uncharted 4 A Thief's End",
+            "genre": "Action Adventure",
+            "cover": "covers/180. Uncharted 4 A Thief's End.jfif"
+      },
+      {
+            "file": "181. Unravel Two (CUSA10416).jfif",
+            "title": "Unravel Two",
+            "genre": "Action Adventure",
+            "cover": "covers/181. Unravel Two (CUSA10416).jfif"
+      },
+      {
+            "file": "182. Upin & Ipin Universe.jfif",
+            "title": "Upin & Ipin Universe",
+            "genre": "Family / Casual",
+            "cover": "covers/182. Upin & Ipin Universe.jfif"
+      },
+      {
+            "file": "183. Verdun (CUSA03802).jfif",
+            "title": "Verdun",
+            "genre": "Action Adventure",
+            "cover": "covers/183. Verdun (CUSA03802).jfif"
+      },
+      {
+            "file": "184. Watch Dogs Legion.jfif",
+            "title": "Watch Dogs Legion",
+            "genre": "Open World",
+            "cover": "covers/184. Watch Dogs Legion.jfif"
+      },
+      {
+            "file": "185. World War Z (CUSA13930).jfif",
+            "title": "World War Z",
+            "genre": "Action Adventure",
+            "cover": "covers/185. World War Z (CUSA13930).jfif"
+      },
+      {
+            "file": "186. WWE 2K25 (CUSA48576).jfif",
+            "title": "WWE 2K25",
+            "genre": "Sports",
+            "cover": "covers/186. WWE 2K25 (CUSA48576).jfif"
+      },
+      {
+            "file": "187. Yakuza Kiwami 3 & Dark Ties - Deluxe Edition (CUSA54714).jfif",
+            "title": "Yakuza Kiwami 3 & Dark Ties - Deluxe Edition",
+            "genre": "Action Adventure",
+            "cover": "covers/187. Yakuza Kiwami 3 & Dark Ties - Deluxe Edition (CUSA54714).jfif"
+      }
+];
+
+    const categories=["Semua",...new Set(EMBEDDED_GAMES.map(g=>g.genre))];
+    const grid=document.getElementById('grid');
+    const chips=document.getElementById('chips');
+    const q=document.getElementById('q');
+    const cust=document.getElementById('cust');
+
+    function renderChips(){
+      chips.innerHTML=categories.map(c=>`<button type="button" class="chip ${active===c?'on':''}" onclick="setGenre(${JSON.stringify(c)})">${escapeHtml(genreLabel(c))}</button>`).join('');
+    }
+    function setGenre(c){active=c;renderChips();renderGames();}
+    function renderGames(){
+      const term=q.value.trim().toLocaleLowerCase('id');
+      const filtered=EMBEDDED_GAMES.filter(g=>(active==='Semua'||g.genre===active) && (!term || g.title.toLocaleLowerCase('id').includes(term)));
+      grid.innerHTML=filtered.map(g=>{
+        const idx=EMBEDDED_GAMES.indexOf(g);
+        const chosen=sel.has(idx);
+        return `<article class="card ${chosen?'on':''}" role="button" tabindex="0" aria-pressed="${chosen}" onclick="toggleGame(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleGame(${idx})}">
+          <div class="cover"><img src="${escapeHtml(g.cover)}" alt="Cover ${escapeHtml(g.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="cover-fallback" style="display:none">${escapeHtml(g.title)}</div><span class="badge-num">${idx+1}</span><span class="badge-genre">${escapeHtml(genreLabel(g.genre))}</span></div>
+          <div class="foot"><div class="ft" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</div><div class="fc">${chosen?'✓ Dipilih':'Ketuk untuk memilih'}</div></div>
+        </article>`;
+      }).join('');
+      document.getElementById('noResult').style.display=filtered.length?'none':'block';
+      document.getElementById('kw').textContent=q.value;
+      document.getElementById('cnt').textContent=`${filtered.length} game tampil • ${sel.size} dipilih`;
+    }
+    function toggleGame(i){if(sel.has(i))sel.delete(i);else sel.add(i);renderGames();}
+    function clearSearch(){q.value='';active='Semua';renderChips();renderGames();}
+    q.addEventListener('input',renderGames);
+    function openEditor(){
+      if(!sel.size){alert('Pilih minimal satu game terlebih dahulu.');return;}
+      const name=cust.value.trim()||'-';
+      const chosen=[...sel].sort((a,b)=>a-b).map((i,n)=>`${n+1}. ${EMBEDDED_GAMES[i].title}`).join('\n');
+      document.getElementById('orderText').value=`ORDER PS4 - ALI GAMES\nNama pembeli: ${name}\n\nDaftar game:\n${chosen}\n\nTotal game: ${sel.size}`;
+      document.getElementById('orderEditor').style.display='flex';
+    }
+    function closeEditor(){document.getElementById('orderEditor').style.display='none';}
+    function sendEdited(){
+      const message=document.getElementById('orderText').value.trim();
+      if(!message){alert('Daftar pesanan masih kosong.');return;}
+      window.open('https://wa.me/62895708629977?text='+encodeURIComponent(message),'_blank','noopener');
+    }
+    document.getElementById('orderEditor').addEventListener('click',e=>{if(e.target.id==='orderEditor')closeEditor();});
+
+    function addRain(containerId,count,header=false){
+      const host=document.getElementById(containerId);
+      const symbols=[['△','triangle'],['○','circle'],['×','x'],['□','square']];
+      for(let i=0;i<count;i++){
+        const [symbol,kind]=symbols[i%symbols.length];
+        const el=document.createElement('span');
+        el.className=`ps-drop ${kind}`;el.textContent=symbol;
+        el.style.left=(Math.random()*98)+'%';
+        el.style.fontSize=(18+Math.random()*22)+'px';
+        el.style.animationDuration=(5+Math.random()*8)+'s';
+        el.style.animationDelay=(-Math.random()*12)+'s';
+        if(header)el.style.animationName='psFallHeaderNormal';
+        host.appendChild(el);
+      }
+    }
+    renderChips();
+    renderGames();
+    addRain('psRainFull',24,false);
+    addRain('psRainHeader',12,true);
+  </script>
+</body>
+</html>
